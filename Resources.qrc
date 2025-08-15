@@ -1,0 +1,10 @@
+<RCC>
+    <qresource prefix="/Resources">
+        <file>Immagini/libro.png</file>
+        <file>Immagini/musica.png</file>
+        <file>Immagini/videoLezione.png</file>
+        <file>Immagini/bleach.png</file>
+        <file>Immagini/focus.png</file>
+        <file>Immagini/inc.png</file>
+    </qresource>
+</RCC>

@@ -1,0 +1,35 @@
+[
+    {
+        "Codice": 300,
+        "Autore": "Raffaele Leone",
+        "Titolo": "Focus",
+        "Anno": 1997,
+        "Produttore": "Louis Stevenson",
+        "Dimensione": 4.6,
+        "Immagine": ":/Resources/Immagini/focus.png",
+        "Tipo": "Musica"
+},
+{
+        "Codice": 100,
+        "Autore": "Stefano Guerra",
+        "Titolo": "Belle avventure",
+        "Editore": "Shueisha",
+        "Pagine": 102,
+        "Immagine": ":/Resources/Immagini/bleach.png",
+        "Tipo": "Libro"
+
+    },
+    {
+        "Codice": 200,
+        "Titolo": "Programmazione Ad Oggetti",
+        "Autore": "Prof. Francesco Ranzato",
+        "Universita": "Di Padova",
+        "AnnoAcademico": "2021/2022",
+        "Corso": "Laurea Triennale in Informatica",
+        "Immagine": ":/Resources/Immagini/inc.png",
+        "Tipo": "VideoLezione"
+         
+    }
+    
+    
+]
