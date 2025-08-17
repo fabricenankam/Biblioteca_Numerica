@@ -14,17 +14,13 @@ SOURCES += \
     interfaccia_grafica/DetailWidget.cpp \
     interfaccia_grafica/EditWidget.cpp \
     interfaccia_grafica/LibroEditWidget.cpp \
-    interfaccia_grafica/LibroListView.cpp \
     interfaccia_grafica/ListWidget.cpp \
     interfaccia_grafica/MediaEditInjector.cpp \
     interfaccia_grafica/MediaEditWidget.cpp \
     interfaccia_grafica/MediaTypeSelector.cpp \
-    interfaccia_grafica/MediaWidget.cpp \
     interfaccia_grafica/MusicaEditWidget.cpp \
-    interfaccia_grafica/MusicaListView.cpp \
     interfaccia_grafica/SearchWidget.cpp \
     interfaccia_grafica/VideoLezioneEditWidget.cpp \
-    interfaccia_grafica/VideoLezioneListView.cpp \
     main.cpp \
     interfaccia_grafica/mainwindow.cpp \
     modello_logico/Libro.cpp \
@@ -38,7 +34,6 @@ HEADERS += \
     interfaccia_grafica/DetailWidget.h \
     interfaccia_grafica/EditWidget.h \
     interfaccia_grafica/LibroEditWidget.h \
-    interfaccia_grafica/LibroListView.h \
     interfaccia_grafica/ListWidget.h \
     interfaccia_grafica/MediaEditInjector.h \
     interfaccia_grafica/MediaEditWidget.h \
@@ -46,10 +41,8 @@ HEADERS += \
     interfaccia_grafica/MediaVisitor.h \
     interfaccia_grafica/MediaWidget.h \
     interfaccia_grafica/MusicaEditWidget.h \
-    interfaccia_grafica/MusicaListView.h \
     interfaccia_grafica/SearchWidget.h \
     interfaccia_grafica/VideoLezioneEditWidget.h \
-    interfaccia_grafica/VideoLezioneListView.h \
     interfaccia_grafica/mainwindow.h \
     modello_logico/Libro.h \
     modello_logico/Media.h \

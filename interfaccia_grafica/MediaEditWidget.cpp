@@ -63,10 +63,10 @@ QLineEdit* MediaEditWidget::getAutoreLine() const{
 }
 
 void MediaEditWidget::imageLoading(){
-    // Apertura file dialog per selezionare immagine
+    // Apertura File dialog per selezionare immagine
     QString filePath = QFileDialog::getOpenFileName(this,"Seleziona immagine","","Immagini (*.png *.jpg *.jpeg)");
     if (filePath.isEmpty()) {
-        QMessageBox::information(nullptr, "Apertura File", "Nessun File Selezionato!");
+        QMessageBox::information(nullptr, "Apertura File", "Nessun immagine Selezionato!");
         return;
     }
     // Percorso per salvare immagini

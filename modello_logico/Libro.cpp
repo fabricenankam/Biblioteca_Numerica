@@ -19,3 +19,15 @@ void Libro::setPagine(unsigned int pagine){
 void Libro::accept(MediaVisitor* visitor){
     visitor->visit(this);
 }
+
+QJsonObject Libro::toJson() const{
+    QJsonObject obj;
+    obj["Codice"] = static_cast<int>(this->getCodice());
+    obj["Titolo"] = this->getTitolo();
+    obj["Autore"] = this->getAutore();
+    obj["Editore"] = this->getEditore();
+    obj["Pagine"] = static_cast<int>(this->getPagine());
+    obj["Immagine"] = this->getImmagine();
+    obj["Tipo"] = "Libro";
+    return obj;
+}

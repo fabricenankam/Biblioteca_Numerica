@@ -19,9 +19,9 @@ void CardWidget::visit(Libro* libro){
     titoloLabel->setWordWrap(false);
     titoloLabel->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
 
-    QFontMetrics metrics(titoloLabel->font());
-    QString elided = metrics.elidedText(libro->getTitolo(), Qt::ElideRight, titoloLabel->width());
-    titoloLabel->setText(elided);
+    QFontMetrics fontMetrics(titoloLabel->font());
+    QString elidedText = fontMetrics.elidedText(libro->getTitolo(), Qt::ElideRight, titoloLabel->width());
+    titoloLabel->setText(elidedText);
 
     codiceLabel = new QLabel(QString::number(libro->getCodice()));
     codiceLabel->setStyleSheet("font-style: italic; font-size: 11px");
@@ -29,7 +29,6 @@ void CardWidget::visit(Libro* libro){
     QVBoxLayout* textLayout = new QVBoxLayout();
     textLayout->addWidget(titoloLabel);
     textLayout->addWidget(codiceLabel);
-    //setLayout(textLayout);
 
     QHBoxLayout* cardLayout = new QHBoxLayout();
     cardLayout->addWidget(icon);
@@ -46,9 +45,9 @@ void CardWidget::visit(VideoLezione* videoLezione){
     titoloLabel->setWordWrap(false);
     titoloLabel->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
 
-    QFontMetrics metrics(titoloLabel->font());
-    QString elided = metrics.elidedText(videoLezione->getTitolo(), Qt::ElideRight, titoloLabel->width());
-    titoloLabel->setText(elided);
+    QFontMetrics fontMetrics(titoloLabel->font());
+    QString elidedText = fontMetrics.elidedText(videoLezione->getTitolo(), Qt::ElideRight, titoloLabel->width());
+    titoloLabel->setText(elidedText);
 
     codiceLabel = new QLabel(QString::number(videoLezione->getCodice()));
     codiceLabel->setStyleSheet("font-style: italic; font-size: 11px");
@@ -73,9 +72,9 @@ void CardWidget::visit(Musica* musica){
     titoloLabel->setWordWrap(false);
     titoloLabel->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
 
-    QFontMetrics metrics(titoloLabel->font());
-    QString elided = metrics.elidedText(musica->getTitolo(), Qt::ElideRight, titoloLabel->width());
-    titoloLabel->setText(elided);
+    QFontMetrics fontMetrics(titoloLabel->font());
+    QString elidedText = fontMetrics.elidedText(musica->getTitolo(), Qt::ElideRight, titoloLabel->width());
+    titoloLabel->setText(elidedText);
 
     codiceLabel = new QLabel(QString::number(musica->getCodice()));
     codiceLabel->setStyleSheet("font-style: italic; font-size: 11px");
@@ -99,8 +98,8 @@ QString CardWidget::getTitolo() const{
     return media.getTitolo();
 }
 
-const Media& CardWidget::getMedia() const{
-    return media;
+Media* CardWidget::getMedia() const{
+    return &media;
 }
 
 

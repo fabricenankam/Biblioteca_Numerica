@@ -24,3 +24,16 @@ void Musica::setDimensione_MB(float dimensione_MB){
 void Musica::accept(MediaVisitor *visitor){
     visitor->visit(this);
 }
+
+QJsonObject Musica::toJson() const{
+    QJsonObject obj;
+    obj["Codice"] = static_cast<int>(this->getCodice());
+    obj["Titolo"] = this->getTitolo();
+    obj["Autore"] = this->getAutore();
+    obj["Produttore"] = this->getProduttore();
+    obj["Anno"] = static_cast<int>(this->getAnno());
+    obj["Dimensione"] = static_cast<double>(this->getDimensione_MB());
+    obj["Immagine"] = this->getImmagine();
+    obj["Tipo"] = "Musica";
+    return obj;
+}

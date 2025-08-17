@@ -1,35 +1,59 @@
 [
     {
-        "Codice": 300,
-        "Autore": "Raffaele Leone",
-        "Titolo": "Focus",
         "Anno": 1997,
-        "Produttore": "Louis Stevenson",
-        "Dimensione": 4.6,
+        "Autore": "Raffaele Leone",
+        "Codice": 300,
+        "Dimensione": 1997,
         "Immagine": ":/Resources/Immagini/focus.png",
-        "Tipo": "Musica"
-},
-{
-        "Codice": 100,
-        "Autore": "Stefano Guerra",
-        "Titolo": "Belle avventure",
-        "Editore": "Shueisha",
-        "Pagine": 102,
-        "Immagine": ":/Resources/Immagini/bleach.png",
-        "Tipo": "Libro"
-
+        "Produttore": "Louis Stevenson",
+        "Tipo": "Musica",
+        "Titolo": "Focus"
     },
     {
-        "Codice": 200,
-        "Titolo": "Programmazione Ad Oggetti",
+        "Autore": "Stefano Guerra",
+        "Codice": 100,
+        "Editore": "Shueisha",
+        "Immagine": ":/Resources/Immagini/bleach.png",
+        "Pagine": 102,
+        "Tipo": "Libro",
+        "Titolo": "Belle avventure"
+    },
+    {
+        "Anno Accademico": "2021/2022",
         "Autore": "Prof. Francesco Ranzato",
-        "Universita": "Di Padova",
-        "AnnoAcademico": "2021/2022",
+        "Codice": 200,
         "Corso": "Laurea Triennale in Informatica",
         "Immagine": ":/Resources/Immagini/inc.png",
-        "Tipo": "VideoLezione"
-         
+        "Tipo": "VideoLezione",
+        "Titolo": "Programmazione Ad Oggetti",
+        "Universita": "Di Padova"
+    },
+    {
+        "Autore": "nankam",
+        "Codice": 102,
+        "Editore": "kamdem",
+        "Immagine": "C:/Users/Fabrice/Desktop/CORSO LAUREA INFORMATICA/CORSI 2° ANNO/1° SEMESTRE/PROGRAMMAZIONE AD OGGETTI/PROGETTO/biblioteca/Immagini/foot.png",
+        "Pagine": 104,
+        "Tipo": "Libro",
+        "Titolo": "bgko"
+    },
+    {
+        "Autore": "mbarga",
+        "Codice": 105,
+        "Editore": "me",
+        "Immagine": "C:/Users/Fabrice/Desktop/CORSO LAUREA INFORMATICA/CORSI 2° ANNO/1° SEMESTRE/PROGRAMMAZIONE AD OGGETTI/PROGETTO/biblioteca/Immagini/ball.png",
+        "Pagine": 100,
+        "Tipo": "Libro",
+        "Titolo": "dolomiti"
+    },
+    {
+        "Anno": 1988,
+        "Autore": "owona",
+        "Codice": 108,
+        "Dimensione": 30,
+        "Immagine": "C:/Users/Fabrice/Desktop/CORSO LAUREA INFORMATICA/CORSI 2° ANNO/1° SEMESTRE/PROGRAMMAZIONE AD OGGETTI/PROGETTO/biblioteca/Immagini/ball.png",
+        "Produttore": "baleba",
+        "Tipo": "Musica",
+        "Titolo": "football"
     }
-    
-    
 ]

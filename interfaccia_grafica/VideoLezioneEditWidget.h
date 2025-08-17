@@ -18,6 +18,7 @@ public:
 
     Media* createAMedia(unsigned int codice, QString titolo, QString autore, QString immagine);
     void setValues(VideoLezione& vidooLezione);
+    bool inputsValidation() const;
 
 };
 

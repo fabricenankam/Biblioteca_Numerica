@@ -1,10 +1,10 @@
 #ifndef CARDWIDGET_H
 #define CARDWIDGET_H
 
-#include <QWidget>
-#include <QLabel>
 #include "interfaccia_grafica/MediaVisitor.h"
 #include "modello_logico/Media.h"
+#include <QWidget>
+#include <QLabel>
 
 class CardWidget : public QWidget, public MediaVisitor {
 Q_OBJECT
@@ -24,7 +24,7 @@ public:
 
     unsigned int getMediaCodice() const;
     QString getTitolo() const;
-    const Media& getMedia() const;
+    Media* getMedia() const;
 
 };
 

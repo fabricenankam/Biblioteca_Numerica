@@ -12,6 +12,10 @@ DetailWidget::DetailWidget(QWidget* parent) : QWidget(parent) {
 
     editButton = new QPushButton("Modifica");
     deleteButton = new QPushButton("Cancella");
+    editButton->setStyleSheet("QPushButton { font-size: 14px; }");
+    deleteButton->setStyleSheet("QPushButton { font-size: 14px; }");
+    editButton->setFixedSize(80, 30);
+    deleteButton->setFixedSize(80,30);
 
     bottomLayout->addWidget(editButton);
     bottomLayout->addWidget(deleteButton);
@@ -100,7 +104,7 @@ void DetailWidget::visit(VideoLezione* videoLezione){
     infosLayout->addWidget(new QLabel("<span style='font-size:16px'><b>Titolo :</b> " + videoLezione->getTitolo()));
     infosLayout->addWidget(new QLabel("<span style='font-size:16px'><b>Autore :</b> " + videoLezione->getAutore()));
     infosLayout->addWidget(new QLabel("<span style='font-size:16px'><b>Universita' :</b> " + videoLezione->getUniversita()));
-    infosLayout->addWidget(new QLabel("<span style='font-size:16px'><b>Anno Academico :</b> " + videoLezione->getAnnoAcademico()));
+    infosLayout->addWidget(new QLabel("<span style='font-size:16px'><b>Anno Academico :</b> " + videoLezione->getAnnoAccademico()));
     infosLayout->addWidget(new QLabel("<span style='font-size:16px'><b>Corso :</b> " + videoLezione->getCorso()));
     layout->addLayout(infosLayout);
     layout->addStretch(1);

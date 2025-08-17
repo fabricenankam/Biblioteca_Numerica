@@ -19,6 +19,7 @@ public:
 
     Media* createAMedia(unsigned int codice, QString titolo, QString autore, QString immagine);
     void setValues(Musica& musica);
+    bool inputsValidation() const;
 
 };
 

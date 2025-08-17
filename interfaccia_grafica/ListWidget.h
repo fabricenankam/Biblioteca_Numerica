@@ -1,13 +1,13 @@
 #ifndef LISTWIDGET_H
 #define LISTWIDGET_H
 
+#include "interfaccia_grafica/CardWidget.h"
+#include "interfaccia_grafica/SearchWidget.h"
+#include "modello_logico/Media.h"
 #include <QWidget>
 #include <QScrollArea>
 #include <QListWidget>
 #include <QComboBox>
-#include "interfaccia_grafica/CardWidget.h"
-#include "interfaccia_grafica/SearchWidget.h"
-#include "modello_logico/Media.h"
 
 class ListWidget : public QWidget{
     Q_OBJECT
@@ -23,15 +23,16 @@ public:
     void addMediaCard(Media& media);
     QListWidget* getListWidget() const;
 
+    void filterMediaClear();
+    void filterMediaList();
+
 public slots:
     void deleteMediaWidget(unsigned int id);
     void onItemClicked(QListWidgetItem* item);
     void onQueryTextChanged(const QString& query);
-    //void clearList();
 
 signals:
     void itemSelected(unsigned int id);
-
 
 };
 

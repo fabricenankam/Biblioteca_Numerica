@@ -23,8 +23,6 @@ MusicaEditWidget::MusicaEditWidget(QWidget* parent) : MediaWidget(parent){
     dimensInput->setDecimals(1);
     inputsLayout->addRow("Dimensione_MB", dimensInput);
 
-
-
     setLayout(layout);
 }
 
@@ -32,11 +30,14 @@ Media* MusicaEditWidget::createAMedia(unsigned int codice, QString titolo, QStri
     return new Musica(codice,titolo,autore,immagine,produttoreInput->text(),annoInput->value(),dimensInput->value());
 }
 
-
 void MusicaEditWidget::setValues(Musica& musica) {
     produttoreInput->setText(musica.getProduttore());
     annoInput->setValue(musica.getAnno());
     dimensInput->setValue(musica.getDimensione_MB());
+}
+
+bool MusicaEditWidget::inputsValidation() const{
+    return true;
 }
 
 

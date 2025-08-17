@@ -1,8 +1,9 @@
 #ifndef MEDIA_H
 #define MEDIA_H
 
-#include <QString>
 #include "interfaccia_grafica/MediaVisitor.h"
+#include <QString>
+#include <QJsonObject>
 
 
 class Media
@@ -29,7 +30,7 @@ public:
     void setImmagine(QString autore);
 
     virtual void accept(MediaVisitor *visitor) = 0;
-    //virtual void accept(const MediaVisitor *visitor) const = 0;
+    virtual QJsonObject toJson() const = 0;
 };
 
 //Q_DECLARE_METATYPE(Media*)

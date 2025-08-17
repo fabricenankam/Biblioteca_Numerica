@@ -7,19 +7,20 @@ class VideoLezione : public Media{
 private:
     QString universita;
     QString corso;
-    QString annoAcademico;
+    QString annoAccademico;
 
 public:
-    VideoLezione(unsigned int codice, QString titolo, QString autore, QString immagine, QString universita, QString corso, QString annoAcademico);
+    VideoLezione(unsigned int codice, QString titolo, QString autore, QString immagine, QString universita, QString corso, QString annoAccademico);
     QString getUniversita() const;
     QString getCorso() const;
-    QString getAnnoAcademico() const;
+    QString getAnnoAccademico() const;
 
     void setUniversita(QString universita);
     void setCorso(QString corso);
-    void setAnnoAcademico(QString annoAcademico);
+    void setAnnoAccademico(QString annoAcademico);
 
     virtual void accept(MediaVisitor *visitor);
+    QJsonObject toJson() const;
 
 };
 

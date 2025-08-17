@@ -1,9 +1,13 @@
 #include "interfaccia_grafica/ListWidget.h"
 #include <QVBoxLayout>
+#include "modello_logico/Libro.h"
+#include "modello_logico/VideoLezione.h"
+#include "modello_logico/Musica.h"
 
 ListWidget::ListWidget(QWidget* parent) : QWidget{parent}{
     QVBoxLayout* listLayout = new QVBoxLayout(this);
     searchWidget = new SearchWidget();
+
     optionCombo = new QComboBox();
     optionCombo->addItems({"Media", "Libro", "VideoLezione", "Musica"});
     listWidget = new QListWidget();
@@ -16,7 +20,7 @@ ListWidget::ListWidget(QWidget* parent) : QWidget{parent}{
 
     connect(searchWidget, &SearchWidget::searchQueryChanged, this, &ListWidget::onQueryTextChanged);
     connect(listWidget, &QListWidget::itemClicked, this, &ListWidget::onItemClicked);
-
+    connect(optionCombo, &QComboBox::currentIndexChanged, this, &ListWidget::filterMediaList);
 }
 
 QListWidget* ListWidget::getListWidget() const{
@@ -65,7 +69,44 @@ void ListWidget::onQueryTextChanged(const QString& query) {
     }
 }
 
+void ListWidget::filterMediaClear() {
+    for (int i = 0; i < listWidget->count(); ++i) {
+        QListWidgetItem* item = listWidget->item(i);
+        CardWidget* cardItem = qobject_cast<CardWidget*>(listWidget->itemWidget(item));
 
+        if (cardItem) {
+            item->setHidden(false);
+        }
+    }
+}
+
+void ListWidget::filterMediaList(){
+    // Pulizia filtro del Media
+    filterMediaClear();
+
+    QString filtro = optionCombo->currentText();
+    if (filtro == "Media") return;
+
+    for (int i = 0; i < listWidget->count(); ++i) {
+        QListWidgetItem* item = listWidget->item(i);
+        CardWidget* cardMedia = qobject_cast<CardWidget*>(listWidget->itemWidget(item));
+
+        if (cardMedia) {
+            Media* media = cardMedia->getMedia();
+            if (media) {
+                if (optionCombo->currentText() == "Libro" && dynamic_cast<Libro*>(media) == nullptr) {
+                    item->setHidden(true);
+                }
+                else if (optionCombo->currentText() == "VideoLezione" && dynamic_cast<VideoLezione*>(media) == nullptr) {
+                    item->setHidden(true);
+                }
+                else if (optionCombo->currentText() == "Musica" && dynamic_cast<Musica*>(media) == nullptr) {
+                    item->setHidden(true);
+                }
+            }
+        }
+    }
+}
 
 
 

@@ -1,4 +1,7 @@
 #include "JSON/JsonAndInfoManager.h"
+#include "modello_logico/Libro.h"
+#include "modello_logico/VideoLezione.h"
+#include "modello_logico/Musica.h"
 #include <QStringList>
 #include <QMap>
 #include <QFile>
@@ -8,10 +11,6 @@
 #include <QJsonDocument>
 #include <QFileInfo>
 #include <QMessageBox>
-
-#include "modello_logico/Libro.h"
-#include "modello_logico/VideoLezione.h"
-#include "modello_logico/Musica.h"
 
 JsonAndInfoManager::JsonAndInfoManager(const QString& fileName) : filePath(fileName) {}
 
@@ -84,7 +83,7 @@ Media* JsonAndInfoManager::loadLibro(const QJsonObject& obj){
 Media* JsonAndInfoManager::loadVideoLezione(const QJsonObject& obj){
     JsonAndInfoManager::BaseMedia baseMedia = loadMedia(obj);
     QString universita = obj["Universita"].toString();
-    QString annoAcademico = obj["AnnoAcademico"].toString();
+    QString annoAcademico = obj["Anno Accademico"].toString();
     QString corso = obj["Corso"].toString();
     return new VideoLezione(baseMedia.codice, baseMedia.titolo, baseMedia.autore, baseMedia.immagine, universita, annoAcademico, corso);
 }
@@ -95,6 +94,25 @@ Media* JsonAndInfoManager::loadMusica(const QJsonObject& obj){
     int anno = obj["Anno"].toInt();
     double dimensione = obj["Dimensione"].toDouble();
     return new Musica(baseMedia.codice, baseMedia.titolo, baseMedia.autore, baseMedia.immagine, produttore, anno, dimensione);
+}
+
+void JsonAndInfoManager::saveListMediaToFile(const QList<Media*>& mediaList, const QString& fileName){
+    QJsonArray jsonArray;
+
+    for (auto media : mediaList) {
+        jsonArray.append(media->toJson());
+    }
+
+    QJsonDocument doc(jsonArray);
+    QFile file(fileName);
+
+    if (!file.open(QIODevice::WriteOnly)) {
+        QMessageBox::information(nullptr, "Apertura File", "File non aperto!");
+        return;
+    }
+
+    file.write(doc.toJson(QJsonDocument::Indented));
+    file.close();
 }
 
 bool JsonAndInfoManager::find(unsigned int id) {

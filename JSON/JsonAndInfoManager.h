@@ -18,8 +18,6 @@ private:
     QString filePath;
 public slots:
 
-    //void saveListMediaToFile();
-
 public:
     JsonAndInfoManager(const QString& fileName);
     QList<Media*> getMediaList();
@@ -32,11 +30,14 @@ public:
     };
 
     QList<Media*> loadMediaListFromJson(const QString& filename);
+    void saveListMediaToFile(const QList<Media*>& mediaList, const QString& filename);
     void setOggetti(const QList<Media*>& newMedia);
     BaseMedia loadMedia(const QJsonObject& obj);
     Media* loadLibro(const QJsonObject& obj);
     Media* loadVideoLezione(const QJsonObject& obj);
     Media* loadMusica(const QJsonObject& obj);
+
+    // Metodi per gestire la lista dei Media
     bool find(unsigned int id);
     JsonAndInfoManager& add(Media* item);
     JsonAndInfoManager& remove(unsigned int id);

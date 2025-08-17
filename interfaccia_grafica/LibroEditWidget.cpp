@@ -11,7 +11,7 @@ LibroEditWidget::LibroEditWidget(QWidget* parent) : MediaWidget(parent){
     layout->addLayout(inputsLayout);
 
     pagineInput = new QSpinBox();
-    pagineInput->setRange(100, 500);
+    pagineInput->setRange(50, 500);
     inputsLayout->addRow("Pagine", pagineInput);
 
     editoreInput = new QLineEdit();
@@ -28,5 +28,11 @@ Media* LibroEditWidget::createAMedia(unsigned int codice, QString titolo, QStrin
 void LibroEditWidget::setValues(Libro& libro) {
     pagineInput->setValue(libro.getPagine());
     editoreInput->setText(libro.getEditore());
+}
+
+bool LibroEditWidget::inputsValidation() const{
+    if(editoreInput->text().isEmpty()){
+        return false;
+    }else return true;
 }
 

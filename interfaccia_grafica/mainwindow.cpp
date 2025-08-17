@@ -8,6 +8,7 @@
 #include <QFileDialog>
 #include <QMessageBox>
 #include <QList>
+#include <QCloseEvent>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent), jsonManager(nullptr)
@@ -37,20 +38,18 @@ void MainWindow::setupToolBar(){
     toolBar->addAction(createMedia);
     toolBar->setMovable(false);
 
-    //connect(newFile, &QAction::triggered, this, &MainWindow::createFile);
+    connect(newFile, &QAction::triggered, this, &MainWindow::createFile);
     connect(openFile, &QAction::triggered, this, &MainWindow::openAFile);
     connect(createMedia, &QAction::triggered, this, &MainWindow::createAMedia);
 }
 
-
 void MainWindow::setupMainWidget(){
     setWindowTitle("Biblioteca Numerica");
+    setWindowIcon(QIcon(":/Resources/Immagini/icona_BN.png"));
     QSplitter* splitter = new QSplitter(Qt::Horizontal,this);
-    splitter->setHandleWidth(6);
     splitter->setStyleSheet(R"(
     QSplitter::handle {
-        width: 2px;
-        background-color: #777;
+     background-color: #777;
     }
 )");
     setCentralWidget(splitter);
@@ -68,7 +67,7 @@ void MainWindow::setupMainWidget(){
     detailWidget = new DetailWidget(this);
     stackedLayout->addWidget(detailWidget);
 
-
+    // connessioni
     connect(listWidget, &ListWidget::itemSelected, this, &MainWindow::getMediaDetails);
     connect(this, &MainWindow::displayMediaDetails, detailWidget, &DetailWidget::displayInfo);
     connect(detailWidget, &DetailWidget::showEditWindow, this, &MainWindow::editMedia);
@@ -101,6 +100,21 @@ void MainWindow::openAFile(){
     }
 }
 
+void MainWindow::createFile(){
+    if(jsonManager == nullptr){
+        QMessageBox::information(this, "Attenzione", "File non aperto!");
+        return;
+    }
+    QString fileName = QFileDialog::getOpenFileName(nullptr, "Crea Json", "../../", "Json (*.json)");
+    if (fileName.isEmpty())
+    {
+        QMessageBox::information(this, "Apertura File", "File non creato!");
+        return;
+    }
+    jsonManager->saveListMediaToFile(jsonManager->getMediaList(),fileName);
+    QMessageBox::information(this, "Creazione File", "File Json creato con successo!");
+}
+
 void MainWindow::getMediaDetails(unsigned int id)
 {
     QList<Media*> myList = jsonManager->getMediaList();
@@ -124,7 +138,6 @@ void MainWindow::createAMedia()
         return;
     }
 
-    // Creazione item
     editWidget = new EditWidget(nullptr, jsonManager, this);
     stackedLayout->addWidget(editWidget);
     stackedLayout->setCurrentWidget(editWidget);
@@ -134,8 +147,6 @@ void MainWindow::createAMedia()
 }
 
 void MainWindow::addMediaToList(Media& item){
-    qDebug() << "listWidget:" << listWidget;
-    qDebug() << "item address:" << &item;
     listWidget->addMediaCard(item);
 }
 
@@ -165,5 +176,25 @@ void MainWindow::deleteMedia(unsigned int codice){
     emit deleteMediaWidget(codice);
     if(jsonManager != nullptr){
         jsonManager->remove(codice);
+    }
+}
+
+// ridefinizione di closeEvent() per gestire la chiusura dell'applicazione
+void MainWindow::closeEvent(QCloseEvent *event) {
+    if(jsonManager != nullptr){
+        QMessageBox::StandardButton reply;
+        reply = QMessageBox::question(
+            this,
+            "Conferma uscita",
+            "Devi Salvare le tue modifiche in un File Json prima di chiudere.\n"
+            "Vuoi davvero chiudere l'applicazione?",
+            QMessageBox::Yes | QMessageBox::No
+            );
+
+        if (reply == QMessageBox::Yes) {
+            event->accept();
+        } else {
+            event->ignore();
+        }
     }
 }

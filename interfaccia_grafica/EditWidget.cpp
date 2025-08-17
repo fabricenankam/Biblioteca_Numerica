@@ -6,7 +6,6 @@
 #include <QFormLayout>
 #include <QMessageBox>
 
-
 EditWidget::EditWidget(Media* media, JsonAndInfoManager* jsonManager, QWidget* parent)
     : QWidget(parent), currentMedia(media), jsonManager(jsonManager){
     setupEditWidget();
@@ -73,6 +72,10 @@ void EditWidget::setupEditWidget(){
     buttonsLayout->addWidget(confirmButton);
     closeButton = new QPushButton("Chiudi");
     buttonsLayout->addWidget(closeButton);
+    confirmButton->setStyleSheet("QPushButton { font-size: 14px; }");
+    closeButton->setStyleSheet("QPushButton { font-size: 14px; }");
+    confirmButton->setFixedSize(80, 30);
+    closeButton->setFixedSize(80,30);
 
     onComboBoxIndexChanged(mediaInput->currentIndex());
 
@@ -98,6 +101,14 @@ void EditWidget::confirmButtonPressed(){
 
         currentMedia = nullptr;
     }
+
+    // controllo che tutti i campi dati siano compilati
+    if(mediaEdit->getTitoloInput().isEmpty() || mediaEdit->getAutoreInput().isEmpty() ||
+        mediaEdit->getSelectedImage().isEmpty() || !myMedia->inputsValidation()){
+        QMessageBox::information(this, "Attenzione", "Devi compilare tutti i campi!");
+        return;
+    }
+
     // Creazione nuovo Media
     currentMedia = myMedia->createAMedia(mediaEdit->getCodiceInput(),mediaEdit->getTitoloInput(),
                                          mediaEdit->getAutoreInput(), mediaEdit->getSelectedImage());

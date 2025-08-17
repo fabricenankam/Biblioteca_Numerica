@@ -1,15 +1,15 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
+#include "interfaccia_grafica/EditWidget.h"
+#include "interfaccia_grafica/DetailWidget.h"
+#include "interfaccia_grafica/ListWidget.h"
+#include "JSON/JsonAndInfoManager.h"
 #include <QMainWindow>
 #include <QWidget>
 #include <QToolBar>
 #include <QToolButton>
 #include <QStackedLayout>
-#include "interfaccia_grafica/EditWidget.h"
-#include "interfaccia_grafica/DetailWidget.h"
-#include "interfaccia_grafica/ListWidget.h"
-#include "JSON/JsonAndInfoManager.h"
 
 class MainWindow : public QMainWindow
 {
@@ -26,7 +26,6 @@ private:
     DetailWidget* detailWidget;
     EditWidget* editWidget;
     QStackedLayout* stackedLayout;
-
     JsonAndInfoManager* jsonManager;
 
 public:
@@ -34,10 +33,11 @@ public:
     ~MainWindow();
     void setupToolBar();
     void setupMainWidget();
+    void closeEvent(QCloseEvent *event);
 
 private slots:
     void openAFile();
-   // void createFile();
+    void createFile();
     void createAMedia();
     void getMediaDetails(unsigned int id);
     void editMedia(unsigned int codice);

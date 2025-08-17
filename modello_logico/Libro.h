@@ -17,6 +17,7 @@ public:
     void setPagine(unsigned int editore);
 
     virtual void accept(MediaVisitor *visitor);
+    QJsonObject toJson() const;
 };
 
 #endif // LIBRO_H

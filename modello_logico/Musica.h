@@ -20,6 +20,7 @@ public:
     void setDimensione_MB(float dimensione_MB);
 
     virtual void accept(MediaVisitor *visitor);
+    QJsonObject toJson() const;
 };
 
 #endif // MUSICA_H

@@ -1,6 +1,5 @@
 #include "interfaccia_grafica/VideoLezioneEditWidget.h"
 #include "modello_logico/VideoLezione.h"
-
 #include <QVBoxLayout>
 #include <QFormLayout>
 
@@ -23,8 +22,6 @@ VideoLezioneEditWidget::VideoLezioneEditWidget(QWidget* parent) : MediaWidget(pa
     corsoInput->setPlaceholderText("Nome del Corso");
     inputsLayout->addRow("Corso", corsoInput);
 
-
-
     setLayout(layout);
 }
 
@@ -34,8 +31,12 @@ Media* VideoLezioneEditWidget::createAMedia(unsigned int codice, QString titolo,
 
 void VideoLezioneEditWidget::setValues(VideoLezione& videoLezione) {
     universitaInput->setText(videoLezione.getUniversita());
-    annoAcademInput->setText(videoLezione.getAnnoAcademico());
+    annoAcademInput->setText(videoLezione.getAnnoAccademico());
     corsoInput->setText(videoLezione.getCorso());
+}
+
+bool VideoLezioneEditWidget::inputsValidation() const{
+    return true;
 }
 
 
